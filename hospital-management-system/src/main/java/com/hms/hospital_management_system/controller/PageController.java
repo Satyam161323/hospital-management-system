@@ -115,7 +115,7 @@ public class PageController {
     
  // DOCTOR LIST
     @GetMapping("/doctors")
-    public String doctorsPage(Model model) {
+    public String manageDoctor(Model model) {
 
         Doctor[] response =
                 restTemplate.getForObject(DOCTOR_API_URL, Doctor[].class);
@@ -127,7 +127,6 @@ public class PageController {
 
         return "doctors";
     }
-
     // ADD DOCTOR
     @PostMapping("/doctors/add")
     public String addDoctor(@ModelAttribute Doctor doctor) {
